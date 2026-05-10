@@ -1,0 +1,31 @@
+{
+  "name": "smart-exam-evaluation-management-system",
+  "version": "1.0.0",
+  "description": "Full-stack DBMS project for a secure online exam and evaluation management system with anti-cheating audit trails.",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js",
+    "db:setup": "mysql -u root -p < sql/01_create_database.sql && mysql -u root -p smart_exam_db < sql/02_create_tables.sql && mysql -u root -p smart_exam_db < sql/03_insert_sample_data.sql && mysql -u root -p smart_exam_db < sql/04_views.sql && mysql -u root -p smart_exam_db < sql/05_procedures.sql && mysql -u root -p smart_exam_db < sql/06_functions.sql && mysql -u root -p smart_exam_db < sql/07_triggers.sql",
+    "lint": "node --check server/index.js && node --check server/app.js"
+  },
+  "keywords": [
+    "dbms",
+    "mysql",
+    "express",
+    "online-exam",
+    "anti-cheating"
+  ],
+  "author": "DBMS Project Submission",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "mysql2": "^3.12.0"
+  },
+  "devDependencies": {}
+}

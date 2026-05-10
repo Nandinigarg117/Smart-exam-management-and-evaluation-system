@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Exam & Evaluation Management System</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">SE</div>
+        <div>
+          <strong>Smart Exam</strong>
+          <span>Thapar-style DBMS Portal</span>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-link active" data-page="home">Home</button>
+        <button class="nav-link" data-page="login">Login</button>
+        <button class="nav-link protected student-only" data-page="student">Student</button>
+        <button class="nav-link protected faculty-only" data-page="faculty">Faculty</button>
+        <button class="nav-link protected admin-only" data-page="admin">Admin</button>
+        <button class="nav-link protected" data-page="exam">Exam</button>
+        <button class="nav-link protected" data-page="results">Results</button>
+        <button class="nav-link protected admin-only" data-page="logs">Activity Logs</button>
+      </nav>
+
+      <div class="session-panel">
+        <span id="sessionRole">Guest session</span>
+        <strong id="sessionName">Login required</strong>
+        <button id="logoutBtn" class="ghost hidden">Logout</button>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <section id="home" class="page active-page">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Secure online examination platform</p>
+            <h1>Smart Exam & Evaluation Management System</h1>
+            <p>
+              A DBMS-focused full-stack system for role-based login, secure exam storage,
+              automated evaluation, rankings, anti-cheating monitoring, activity tracking and audit logs.
+            </p>
+            <div class="hero-actions">
+              <button class="primary" data-page="login">Login to Portal</button>
+              <button class="secondary" data-page="results">View Results</button>
+            </div>
+          </div>
+          <div class="exam-visual" aria-label="Exam monitoring overview">
+            <div class="monitor-bar">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="monitor-grid">
+              <div><strong>Live</strong><span>ENC-NW-MST</span></div>
+              <div><strong>3</strong><span>Tab alerts</span></div>
+              <div><strong>100%</strong><span>Harpreet</span></div>
+              <div><strong>Rank</strong><span>Auto-generated</span></div>
+            </div>
+            <div class="signal-row">
+              <i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="metric-strip">
+          <article><span>3NF</span><strong>Normalized Schema</strong></article>
+          <article><span>9</span><strong>Required Tables</strong></article>
+          <article><span>MySQL</span><strong>Procedures, Functions, Triggers</strong></article>
+          <article><span>Audit</span><strong>Anti-Cheating Logs</strong></article>
+        </div>
+      </section>
+
+      <section id="login" class="page">
+        <div class="section-heading">
+          <p class="eyebrow">Role based access</p>
+          <h2>Login or Register</h2>
+        </div>
+
+        <div class="two-column">
+          <form id="loginForm" class="form-panel">
+            <h3>Portal Login</h3>
+            <label>Role
+              <select name="role" required>
+                <option value="student">Student</option>
+                <option value="faculty">Faculty</option>
+                <option value="admin">Admin</option>
+              </select>
+            </label>
+            <label>Email
+              <input name="email" type="email" value="harpreet.singh@thapar.edu" required>
+            </label>
+            <label>Password
+              <input name="password" type="password" value="Password@123" required>
+            </label>
+            <button class="primary" type="submit">Login</button>
+            <p class="helper">Seeded accounts use Password@123.</p>
+          </form>
+
+          <form id="registerForm" class="form-panel">
+            <h3>Student Registration</h3>
+            <div class="form-grid">
+              <label>Roll No<input name="roll_no" value="102303099" required></label>
+              <label>Name<input name="student_name" value="Arshdeep Kaur" required></label>
+              <label>Email<input name="email" type="email" value="arshdeep.kaur@thapar.edu" required></label>
+              <label>Phone<input name="phone" value="9876501099" required></label>
+              <label>Department
+                <select name="department"><option>CSE</option><option>COE</option><option>ENC</option><option>ECE</option></select>
+              </label>
+              <label>Semester<input name="semester" type="number" min="1" max="8" value="5" required></label>
+              <label>City<input name="city" value="Mohali" required></label>
+              <label>Password<input name="password" type="password" value="Password@123" required></label>
+            </div>
+            <button class="secondary" type="submit">Register Student</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="student" class="page">
+        <div class="section-heading">
+          <p class="eyebrow">Student Dashboard</p>
+          <h2>Available Exams</h2>
+        </div>
+        <div id="studentExamList" class="data-grid"></div>
+      </section>
+
+      <section id="faculty" class="page">
+        <div class="section-heading">
+          <p class="eyebrow">Faculty Dashboard</p>
+          <h2>Exams, Attempts and Rankings</h2>
+        </div>
+        <div class="two-column">
+          <form id="createExamForm" class="form-panel">
+            <h3>Create Exam</h3>
+            <div class="form-grid">
+              <label>Exam Code<input name="exam_code" value="CSE-SE-MST-2026" required></label>
+              <label>Title<input name="title" value="Software Engineering Quiz" required></label>
+              <label>Department<select name="department"><option>CSE</option><option>COE</option><option>ENC</option><option>ECE</option></select></label>
+              <label>Semester<input name="semester" type="number" value="5" min="1" max="8"></label>
+              <label>Subject Code<input name="subject_code" value="UCS506" required></label>
+              <label>Subject Name<input name="subject_name" value="Software Engineering" required></label>
+              <label>Duration<input name="duration_minutes" type="number" value="45" min="10"></label>
+              <label>Total Marks<input name="total_marks" type="number" value="20" min="1"></label>
+            </div>
+            <button class="primary" type="submit">Create Exam</button>
+          </form>
+          <div class="table-panel">
+            <h3>Student Attempts</h3>
+            <div class="table-wrap"><table id="facultyAttemptsTable"></table></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="admin" class="page">
+        <div class="section-heading">
+          <p class="eyebrow">Admin Dashboard</p>
+          <h2>Institute Monitoring</h2>
+        </div>
+        <div id="adminSummary" class="metric-strip"></div>
+        <div class="two-column">
+          <div class="table-panel"><h3>Students</h3><div class="table-wrap"><table id="studentsTable"></table></div></div>
+          <div class="table-panel"><h3>Faculty</h3><div class="table-wrap"><table id="facultyTable"></table></div></div>
+        </div>
+        <div class="two-column report-row">
+          <div class="table-panel"><h3>Top Student Report</h3><div class="table-wrap"><table id="topStudentsTable"></table></div></div>
+          <div class="table-panel"><h3>Faculty Performance Report</h3><div class="table-wrap"><table id="facultyPerformanceTable"></table></div></div>
+        </div>
+      </section>
+
+      <section id="exam" class="page">
+        <div class="exam-header">
+          <div>
+            <p class="eyebrow">Exam Interface</p>
+            <h2 id="examTitle">Select an exam from Student Dashboard</h2>
+          </div>
+          <div class="timer-box"><span>Time</span><strong id="timer">--:--</strong></div>
+        </div>
+        <div id="examQuestions" class="question-stack"></div>
+        <div class="exam-actions">
+          <button id="submitAttemptBtn" class="primary" disabled>Submit Answers</button>
+          <span id="autosaveStatus" class="helper">Autosave inactive</span>
+        </div>
+      </section>
+
+      <section id="results" class="page">
+        <div class="section-heading">
+          <p class="eyebrow">Result Dashboard</p>
+          <h2>Instant Scores and Rankings</h2>
+        </div>
+        <div class="table-panel">
+          <div class="table-wrap"><table id="resultsTable"></table></div>
+        </div>
+      </section>
+
+      <section id="logs" class="page">
+        <div class="section-heading">
+          <p class="eyebrow">Audit Logs</p>
+          <h2>Activity and Anti-Cheating Trail</h2>
+        </div>
+        <div class="table-panel">
+          <div class="table-wrap"><table id="logsTable"></table></div>
+        </div>
+      </section>
+
+      <div id="toast" class="toast hidden"></div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
